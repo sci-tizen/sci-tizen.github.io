@@ -1,0 +1,107 @@
+/* [sci]tizen — shared styles. Manrope is self-hosted (SIL Open Font License, see fonts/OFL-Manrope.txt). */
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+
+:root{
+  --ink:#0b3168;      /* navy: wordmark, headings, links */
+  --text:#111;        /* body text */
+  --muted:#5b6475;
+  --line:#dfe3ea;
+  --soft:#f4f6f9;
+  --bg:#fff;
+  --wrap:1080px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Manrope,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+img{max-width:100%;height:auto}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:10}
+
+/* header */
+.site-header{border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.wordmark{font-weight:800;font-size:22px;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.site-nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600}
+.site-nav a{text-decoration:none;color:var(--ink);padding:4px 0;border-bottom:2px solid transparent}
+.site-nav a:hover,.site-nav a[aria-current=page]{border-bottom-color:var(--ink)}
+
+/* type */
+h1,h2,h3,h4{color:var(--ink);line-height:1.15;letter-spacing:.01em;margin:0 0 .5em}
+h1{font-size:clamp(40px,7vw,84px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 1em}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6em}
+.lede{font-size:clamp(19px,2.2vw,24px);line-height:1.5;color:var(--ink);font-weight:500;max-width:34em}
+.prose{max-width:44em}
+.prose h2{font-size:26px;margin-top:1.8em}
+.prose ul,.prose ol{padding-left:1.2em}
+.prose li{margin:.35em 0}
+address{font-style:normal}
+
+/* layout */
+main{display:block}
+section{padding:clamp(48px,8vw,96px) 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+/* home hero: narrow text top left, big heading bottom right (as on the earlier Squarespace design) */
+.hero{border-bottom:0;padding:clamp(32px,5vw,64px) 0 clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);grid-template-rows:auto auto;min-height:min(78vh,760px);gap:32px}
+.hero-text{grid-column:1;grid-row:1;color:var(--ink);font-size:16px;line-height:1.6}
+.hero h1{grid-column:2;grid-row:2;align-self:end;justify-self:end;text-align:center;margin:0;font-size:clamp(44px,7vw,92px);line-height:1.02}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .hero h1{grid-column:1;grid-row:1;justify-self:start;text-align:left;margin-bottom:.2em}
+  .hero-text{grid-row:2;max-width:30em}
+}
+
+/* scrolling [re]sources band */
+.marquee{display:flex;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;text-decoration:none;color:var(--ink);font-size:clamp(20px,2.4vw,26px)}
+.marquee span{display:flex;flex:none;animation:marquee 40s linear infinite}
+.marquee b{font-weight:600;padding:0 1.4em}
+.marquee i{font-style:normal;font-size:.8em;align-self:center}
+.marquee:hover span{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.marquee span{animation:none}}
+.grid{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.split{display:grid;gap:clamp(24px,4vw,64px);grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+
+.card{border:1px solid var(--line);padding:clamp(20px,3vw,32px);background:#fff}
+.card h3{margin-bottom:.4em}
+.card p:last-child{margin-bottom:0}
+.num{display:inline-block;font-weight:800;color:var(--muted);margin-bottom:.4em}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.steps li{counter-increment:s;padding-left:3.2em;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-.1em;width:2.1em;height:2.1em;border:2px solid var(--ink);color:var(--ink);font-weight:800;display:grid;place-items:center}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.checks li{background:var(--soft);padding:18px 20px}
+
+.project{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+@media (max-width:760px){.project{grid-template-columns:1fr}}
+.project img{display:block;width:100%;max-width:520px}
+
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border:2px solid var(--ink)}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.4em}
+.center{text-align:center}
+.center .actions{justify-content:center}
+
+/* dark "Join the crew" band */
+.band{background:#000;color:#fff;border-bottom:0;padding:clamp(72px,11vw,140px) 0}
+.band h2{color:#fff;font-size:clamp(36px,5.5vw,62px)}
+.band .lede{color:#fff}
+.band .btn{background:#fff;color:#000;border-color:#fff}
+.band .btn:hover{background:#000;color:#fff}
+
+/* footer */
+.site-footer{background:var(--ink);color:#fff;padding:48px 0 56px;font-size:15px}
+.site-footer a{color:#fff}
+.site-footer .tagline{font-size:20px;font-weight:700;margin-bottom:1.2em}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;margin-bottom:1.2em}
+.site-footer p{max-width:46em;opacity:.9;margin:0 0 .6em}
